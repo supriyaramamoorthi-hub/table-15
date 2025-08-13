@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Milestones - {{ project.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Milestones for {{ project.title }}</h1>
+</header>
+<main>
+    <form action="/add_milestone/{{ project._id }}" method="POST">
+        <input type="text" name="title" placeholder="Milestone Title" required>
+        <button type="submit">Add Milestone</button>
+    </form>
+
+    {% for milestone in milestones %}
+    <div class="card">
+        <p>{{ milestone.title }} - <strong>{{ milestone.status }}</strong></p>
+        {% if milestone.status == "Pending" %}
+        <a href="/update_milestone/{{ milestone._id }}">Mark Completed</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</main>
+</body>
+</html>

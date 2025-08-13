@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place a Bid - {{ project.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Place a Bid for "{{ project.title }}"</h1>
+</header>
+<main>
+    <section>
+        <h2>Project Details</h2>
+        <p><strong>Title:</strong> {{ project.title }}</p>
+        <p><strong>Description:</strong> {{ project.description }}</p>
+        <p><strong>Budget:</strong> ${{ project.budget }}</p>
+    </section>
+
+    <section>
+        <h2>Your Bid</h2>
+        <form action="/add_bid/{{ project._id }}" method="POST">
+            <label for="freelancer_name">Your Name:</label>
+            <input type="text" id="freelancer_name" name="freelancer_name" required>
+
+            <label for="bid_amount">Bid Amount ($):</label>
+            <input type="number" id="bid_amount" name="bid_amount" required>
+
+            <label for="proposal">Proposal:</label>
+            <textarea id="proposal" name="proposal" rows="5" required></textarea>
+
+            <button type="submit">Submit Bid</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
